@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>საქართველოს მძიმე მუსიკის მსმენელთა ანალიტიკა — D3.js</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="top-header">
+      <div class="title-block">
+        <span class="badge">SYNTHETIC DATASET // N = 450</span>
+        <h1>საქართველოს მძიმე მუსიკის აუდიტორია</h1>
+        <p class="subtitle">ინტერაქციული D3.js ვიზუალიზაცია — ასაკი, წონა, სქესი, განათლება და ქვეჟანრები</p>
+      </div>
+      <div class="actions">
+        <button id="btn-regen" class="btn btn-primary">↻ ხელახლა გენერაცია</button>
+        <button id="btn-csv" class="btn btn-outline">⬇ CSV</button>
+        <button id="btn-json" class="btn btn-outline">⬇ JSON</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid" id="kpi-grid"></section>
+
+    <main class="charts-grid">
+      <!-- 1. Force-Directed Cluster -->
+      <section class="card card-wide">
+        <div class="card-header">
+          <div>
+            <h2>1. Force-Directed კლასტერული ღრუბელი</h2>
+            <p class="card-desc">თითოეული წერტილი ერთი მსმენელია (450 პროფილი)</p>
+          </div>
+          <div class="controls">
+            <label>
+              დაჯგუფება:
+              <select id="force-group">
+                <option value="subgenre">ქვეჟანრი</option>
+                <option value="education">განათლება</option>
+                <option value="city">ქალაქი</option>
+                <option value="field">სფერო</option>
+              </select>
+            </label>
+            <label>
+              ფერი:
+              <select id="force-color">
+                <option value="subgenre">ქვეჟანრი</option>
+                <option value="gender">სქესი</option>
+                <option value="city">ქალაქი</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div id="chart-force" class="chart-box"></div>
+        <div id="legend-force" class="legend"></div>
+      </section>
+
+      <!-- 2. Ridgeline / Joyplot -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>2. Ridgeline (Joyplot) სიმკვრივე</h2>
+            <p class="card-desc">განაწილების მრუდები ქვეჟანრების მიხედვით</p>
+          </div>
+          <div class="controls">
+            <div class="toggle-group">
+              <button class="toggle-btn active" data-metric="age">ასაკი</button>
+              <button class="toggle-btn" data-metric="weight">წონა (კგ)</button>
+            </div>
+          </div>
+        </div>
+        <div id="chart-ridge" class="chart-box"></div>
+      </section>
+
+      <!-- 3. 2D Contour Density -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>3. 2D კონტურული დიაგრამა</h2>
+            <p class="card-desc">ასაკისა და წონის ტოპოგრაფიული სიმკვრივე</p>
+          </div>
+          <div class="controls">
+            <label>
+              სქესი:
+              <select id="contour-gender">
+                <option value="all">ყველა</option>
+                <option value="მამრობითი">მამრობითი</option>
+                <option value="მდედრობითი">მდედრობითი</option>
+                <option value="სხვა">სხვა</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div id="chart-contour" class="chart-box"></div>
+      </section>
+
+      <!-- 4. Alluvial Flow Diagram -->
+      <section class="card card-wide">
+        <div class="card-header">
+          <div>
+            <h2>4. Alluvial ნაკადების დიაგრამა</h2>
+            <p class="card-desc">კავშირები: სქესი → განათლება → ქვეჟანრი (მიიტანე მაუსი ნაკადზე)</p>
+          </div>
+        </div>
+        <div id="chart-alluvial" class="chart-box"></div>
+      </section>
+
+      <!-- 5. Data Table -->
+      <section class="card card-wide">
+        <div class="card-header">
+          <div>
+            <h2>5. მონაცემთა ცხრილი (ნიმუში / ძიება)</h2>
+            <p class="card-desc">ნაჩვენებია გაფილტრული ჩანაწერები (მაქს. 50 სტრიქონი)</p>
+          </div>
+          <div class="controls">
+            <input type="text" id="table-search" placeholder="ძიება (ქალაქი, ჟანრი, სფერო...)" />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="data-table">
+            <thead>
+              <tr>
+                <th>#ID</th>
+                <th>სქესი</th>
+                <th>ასაკი</th>
+                <th>წონა</th>
+                <th>განათლება</th>
+                <th>ქვეჟანრი</th>
+                <th>ქალაქი</th>
+                <th>სფერო</th>
+                <th>კონც/წ</th>
+                <th>სტაჟი</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="tooltip" class="tooltip"></div>
+  <script src="app.js"></script>
+</body>
+</html>
